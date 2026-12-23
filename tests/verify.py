@@ -40,6 +40,7 @@ NS = "parentcare.v1."
 DISCLOSURE = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
 MOCK_GUIDE_URL = "https://ctee.kr/item/store/131759"
 MOCK_COUPANG_URL = "https://link.coupang.com/a/MOCKCARE1"
+GUIDE_URL = "https://ctee.kr/item/store/135766"
 
 BUNDLED_LIBS = "/workspace/.local/chromium-deps/root/usr/lib/x86_64-linux-gnu"
 if os.path.isdir(BUNDLED_LIBS):
@@ -253,10 +254,13 @@ def main():
               and not re.search(r'@import|fonts\.googleapis|fonts\.gstatic', html + css_src + app_src))
         check("privacy.no_ads", "AI 진단기 등 광고 배너 없음 (ai-income-finder 문자열 0건)",
               "ai-income-finder" not in html + cfg_src + app_src)
-        check("privacy.guide_disabled", "config: guide 비활성(enabled:false)·url 빈값 · 준비 중 문구",
-              "enabled: false" in cfg_src and "placeholderNote: '실전 풀키트 준비 중'" in cfg_src and "url: ''" in cfg_src)
+        g_block = cfg_src.split("guide: {")[1].split("\n  },")[0]
+        c_block = cfg_src.split("coupangBanner: {")[1].split("\n  }")[0]
+        check("privacy.guide_active", "config: guide 활성(enabled:true) · 크티 135766 URL · 9,900원 · noopener · 불릿 없음",
+              "enabled: true" in g_block and f"url: '{GUIDE_URL}'" in g_block and "priceLabel: '9,900원'" in g_block
+              and "rel: 'noopener'" in g_block and "bullets: []" in g_block and "coupang" not in g_block.lower())
         check("privacy.coupang_disabled", "config: coupangBanner 비활성(enabled:false)·url 빈값",
-              cfg_src.count("enabled: false") >= 2 and "coupangBanner" in cfg_src and "link.coupang.com" not in cfg_src)
+              "enabled: false" in c_block and "url: ''" in c_block and "coupangBanner" in cfg_src and "link.coupang.com" not in cfg_src)
         check("html.no_hash_links", "빈 링크(href=\"#\") 없음", 'href="#"' not in html and "href='#'" not in html)
 
         # JSON-LD
@@ -469,12 +473,24 @@ def main():
             page.wait_for_timeout(120)
             check("emerg.saved", "응급 카드 입력 localStorage 저장", page.evaluate("() => localStorage.getItem('parentcare.v1.em_allergy')") == "페니실린 계열 주의, 아스피린 금기")
 
-            # 가이드 자리 · 쿠팡 자리 (기본 비활성)
-            check("guide.soon_state", "가이드 자리: data-slot-state=soon · 비클릭 카드만 표시",
-                  page.get_attribute("#guideSlot", "data-slot-state") == "soon" and page.locator("#guideSlot a").count() == 0)
+            # 가이드 자리 (활성) · 쿠팡 자리 (비활성)
+            check("guide.active_state", "가이드 자리: data-slot-state=active · 링크 카드 1개 표시",
+                  page.get_attribute("#guideSlot", "data-slot-state") == "active"
+                  and page.locator("#guideSlot a.guide-card").count() == 1 and page.is_visible("#guideSlot a.guide-card"))
+            ga = page.locator("#guideSlot a.guide-card")
+            check("guide.link", "가이드 카드: href=크티 135766 · target=_blank · rel=noopener(스폰서 아님)",
+                  ga.get_attribute("href") == GUIDE_URL and ga.get_attribute("target") == "_blank" and ga.get_attribute("rel") == "noopener")
             guide_text = page.inner_text("#guideSlot")
-            check("guide.soon_text", "가이드 자리 문구: 함께 보면 좋은 실전 가이드 · 실전 풀키트 준비 중",
-                  "함께 보면 좋은 실전 가이드" in guide_text and "실전 풀키트 준비 중" in guide_text, guide_text)
+            check("guide.content", "가이드 카드 문구: 상품명 · 9,900원 · A4 PDF 18쪽 + 엑셀 5시트 · CTA",
+                  "부모님 돌봄·병원 기록 노트" in guide_text and "9,900원" in guide_text
+                  and "A4 PDF 18쪽 + 자동계산 엑셀 5시트" in guide_text and "실전 가이드 살펴보기" in guide_text, guide_text)
+            check("guide.one_line_plain", "가이드 카드: 담백한 1줄 안내(불릿 없음) · 쿠팡 파트너스 문구 없음",
+                  page.locator("#guideSlot .guide-bullets").count() == 0 and "쿠팡 파트너스" not in guide_text
+                  and "sponsored" not in (ga.get_attribute("rel") or ""), guide_text)
+            check("guide.meta_note", "가이드 카드 하단: 구매 즉시 다운로드 · 일부 AI로 제작 · KJI 출판",
+                  "구매 즉시 다운로드" in guide_text and "일부 AI로 제작" in guide_text and "KJI 출판" in guide_text, guide_text)
+            check("guide.placeholder_removed", "가이드 자리: '준비 중' 안내 없음(활성 상태)",
+                  "실전 풀키트 준비 중" not in guide_text and page.locator("#guideSlot .guide-soon").count() == 0)
             check("coupang.hidden", "쿠팡 배너 자리: 기본 숨김(비활성) · 빈 내용",
                   page.get_attribute("#coupangSlot", "data-slot-state") == "hidden" and page.locator("#coupangSlot").is_hidden() and page.inner_text("#coupangSlot").strip() == "")
             check("page.no_ad_link", "페이지 전체에 AI 진단기·쿠팡 링크 없음",
@@ -611,6 +627,11 @@ window.PARENT_CARE_CONFIG = {{
             mp.goto(base + "/", wait_until="load")
             mp.wait_for_timeout(350)
             no_overflow(mp, "today")
+            check("mobile.guide_active", "모바일 390 가이드 카드 표시 · 크티 135766 링크 · 가로 넘침 없음",
+                  mp.get_attribute("#guideSlot", "data-slot-state") == "active"
+                  and mp.locator("#guideSlot a.guide-card").is_visible()
+                  and mp.locator("#guideSlot a.guide-card").get_attribute("href") == GUIDE_URL
+                  and "9,900원" in mp.inner_text("#guideSlot"))
             mp.screenshot(path=os.path.join(PREVIEWS, "mobile_today.png"))
             mp.screenshot(path=os.path.join(DOWNLOADS, "parent_care_log_mobile.png"))
             mp.screenshot(path=os.path.join(PREVIEWS, "mobile_full.png"), full_page=True)

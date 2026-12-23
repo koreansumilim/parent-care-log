@@ -28,20 +28,23 @@
 - **응급 카드** — 성함·연령, 혈액형, 알레르기·금기 약물, 기저질환, 복용 중인 약, 보호자 연락처 + `119` 바로 걸기 버튼.
 - **저장** — 서버·DB 없이 브라우저 `localStorage`(접두사 `parentcare.v1.`)에만 저장. 외부 요청 0건. 푸터에서 ‘예시 데이터로 되돌리기’ / ‘모두 지우고 빈 노트로 시작’이 가능합니다.
 
-## 2팀 유료 풀키트(PDF+엑셀) 연결 방법 — `config.js`
+## 2팀 유료 풀키트(PDF+엑셀) 연결 — `config.js`
 
-`projects/parent-care-log/config.js`의 `guide` 객체만 고치면 됩니다. (현재는 `enabled: false` → 하단에 “함께 보면 좋은 실전 가이드 / 실전 풀키트 준비 중” 비클릭 안내만 표시)
+2026-12-23 2팀 크티 공개 상품 **《부모님 돌봄·병원 기록 노트》**(`https://ctee.kr/item/store/135766`, `9,900원`, A4 PDF 18쪽 + 자동계산 엑셀 5시트) 연결로 `guide` 슬롯이 활성화되어 있습니다. 하단 “함께 보면 좋은 실전 가이드” 영역에 담백한 1줄 안내 카드(`실전 가이드` 배지 · 상품명 · 가격 · 구매 즉시 다운로드 · `일부 AI로 제작 · KJI 출판`)가 보이고, 카드를 누르면 새 창(`target="_blank" rel="noopener"`)으로 크티 상품이 열립니다.
+
+`projects/parent-care-log/config.js`의 `guide` 객체를 고치면 문구·링크를 바로 바꿀 수 있습니다. (`enabled: false`로 되돌리면 “실전 풀키트 준비 중” 비클릭 안내만 표시)
 
 ```js
 guide: {
-  enabled: true,                                  // ← 켜기
-  url: 'https://ctee.kr/item/store/XXXXXX',       // ← 2팀 크티(또는 크몽) 상품 링크
-  priceLabel: '9,900원',                          // 선택
-  priceNote: 'PDF + 엑셀 풀키트',                  // 선택
-  bullets: ['병원비 정산·실손 청구 체크리스트', '인수인계 노트 엑셀', 'PDF 가이드'], // 선택
-  title: '함께 보면 좋은 실전 가이드',              // 필요 시 수정
-  description: '...',                              // 필요 시 수정
-  ctaLabel: '실전 가이드 살펴보기',                  // 필요 시 수정
+  enabled: true,
+  url: 'https://ctee.kr/item/store/135766',       // 2팀 크티(또는 크몽) 상품 링크
+  priceLabel: '9,900원',
+  priceNote: 'A4 PDF 18쪽 + 자동계산 엑셀 5시트 · 구매 즉시 다운로드',
+  note: '일부 AI로 제작 · KJI 출판',
+  title: '부모님 돌봄·병원 기록 노트',
+  description: '병원비·실손·복약·인수인계를 종이와 엑셀로 함께 정리하는 A4 PDF 18쪽 + 자동계산 엑셀 5시트 풀키트예요.',
+  bullets: [],                                    // 담백한 1줄 안내(불릿 없음)
+  ctaLabel: '실전 가이드 살펴보기',
   rel: 'noopener'
 }
 ```

@@ -7,14 +7,12 @@
       - canonical·og:url·og:image 와 안내 문구에 쓰이는 절대 주소입니다.
 
    2) 2팀 유료 풀키트(크티·크몽, PDF+엑셀) 연결 자리 — guide
-      - 지금은 enabled: false / url: '' 상태라서 하단 “함께 보면 좋은 실전 가이드”
-        영역에 클릭되지 않는 “실전 풀키트 준비 중” 안내 카드만 보입니다.
-      - 2팀에서 링크를 받으면 아래 4가지만 바꾸면 바로 연결됩니다.
-            enabled: true
+      - 2026-12-23 2팀 크티 공개 상품(https://ctee.kr/item/store/135766, 9,900원) 연결로 활성.
+      - enabled: false 로 되돌리면 하단 “함께 보면 좋은 실전 가이드” 영역에
+        클릭되지 않는 “실전 풀키트 준비 중” 안내 카드만 보입니다.
+      - title / description / priceLabel / priceNote / note / ctaLabel / url 을 바꾸면
+        카드 문구와 링크가 바로 교체됩니다(크몽 등 다른 상품 링크로도 교체 가능).
             url: 'https://ctee.kr/item/store/XXXXXX'     ← 크티(또는 크몽) 상품 링크
-            priceLabel: '9,900원'                         ← 선택
-            bullets: ['병원비 정산·실손 청구 체크리스트', '인수인계 노트 엑셀', 'PDF 가이드']  ← 선택
-        제목·설명·버튼 문구는 아래 title / description / ctaLabel 에서 바꿀 수 있습니다.
       - preparedButComingSoon: 준비 중 안내 문구(비클릭). showPlaceholder: false 로 하면
         영역 자체를 숨깁니다.
 
@@ -33,19 +31,21 @@ window.PARENT_CARE_CONFIG = {
   siteTagline: '부모님 돌봄·병원 기록 정리기',
   siteUrl: 'https://koreansumilim.github.io/parent-care-log/',
 
-  /* 2팀 크티·크몽 유료 풀키트(PDF+엑셀) 연결 자리 — 링크 확정 전에는 비활성(준비 중 안내만 노출) */
+  /* 2팀 크티 유료 풀키트(PDF+엑셀) 연결 — 2026-12-23 크티 공개 상품(9,900원) 연결로 활성
+     담백한 1줄 안내 · 부드러운 에디터 카드 톤(불릿 없음) */
   guide: {
-    enabled: false,
+    enabled: true,
     showPlaceholder: true,
     badge: '실전 가이드',
-    title: '함께 보면 좋은 실전 가이드',
-    description: '병원비 정산·실손 청구 서류·인수인계 체크리스트를 담은 PDF + 엑셀 실전 풀키트를 2팀에서 준비하고 있어요.',
+    title: '부모님 돌봄·병원 기록 노트',
+    description: '병원비·실손·복약·인수인계를 종이와 엑셀로 함께 정리하는 A4 PDF 18쪽 + 자동계산 엑셀 5시트 풀키트예요.',
     placeholderNote: '실전 풀키트 준비 중',
     bullets: [],
-    priceLabel: '',
-    priceNote: '',
+    priceLabel: '9,900원',
+    priceNote: 'A4 PDF 18쪽 + 자동계산 엑셀 5시트 · 구매 즉시 다운로드',
+    note: '일부 AI로 제작 · KJI 출판',
     ctaLabel: '실전 가이드 살펴보기',
-    url: '',
+    url: 'https://ctee.kr/item/store/135766',
     rel: 'noopener'
   },
 

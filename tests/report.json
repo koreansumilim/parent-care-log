@@ -1,8 +1,8 @@
 {
   "tool": "parent-care-log",
   "date": "2026-12-23",
-  "passed": 134,
-  "total": 134,
+  "passed": 139,
+  "total": 139,
   "failed": [],
   "results": [
     {
@@ -120,8 +120,8 @@
       "detail": ""
     },
     {
-      "id": "privacy.guide_disabled",
-      "name": "config: guide 비활성(enabled:false)·url 빈값 · 준비 중 문구",
+      "id": "privacy.guide_active",
+      "name": "config: guide 활성(enabled:true) · 크티 135766 URL · 9,900원 · noopener · 불릿 없음",
       "ok": true,
       "detail": ""
     },
@@ -468,16 +468,40 @@
       "detail": ""
     },
     {
-      "id": "guide.soon_state",
-      "name": "가이드 자리: data-slot-state=soon · 비클릭 카드만 표시",
+      "id": "guide.active_state",
+      "name": "가이드 자리: data-slot-state=active · 링크 카드 1개 표시",
       "ok": true,
       "detail": ""
     },
     {
-      "id": "guide.soon_text",
-      "name": "가이드 자리 문구: 함께 보면 좋은 실전 가이드 · 실전 풀키트 준비 중",
+      "id": "guide.link",
+      "name": "가이드 카드: href=크티 135766 · target=_blank · rel=noopener(스폰서 아님)",
       "ok": true,
-      "detail": "실전 가이드\n함께 보면 좋은 실전 가이드\n\n병원비 정산·실손 청구 서류·인수인계 체크리스트를 담은 PDF + 엑셀 실전 풀키트를 2팀에서 준비하고 있어요.\n\n⏳ 실전 풀키트 준비 중"
+      "detail": ""
+    },
+    {
+      "id": "guide.content",
+      "name": "가이드 카드 문구: 상품명 · 9,900원 · A4 PDF 18쪽 + 엑셀 5시트 · CTA",
+      "ok": true,
+      "detail": "실전 가이드\n9,900원\n부모님 돌봄·병원 기록 노트\n\n병원비·실손·복약·인수인계를 종이와 엑셀로 함께 정리하는 A4 PDF 18쪽 + 자동계산 엑셀 5시트 풀키트예요.\n\n실전 가이드 살펴보기 →\n\nA4 PDF 18쪽 + 자동계산 엑셀 5시트 · 구매 즉시 다운로드\n\n일부 AI로 제작 · KJI 출판"
+    },
+    {
+      "id": "guide.one_line_plain",
+      "name": "가이드 카드: 담백한 1줄 안내(불릿 없음) · 쿠팡 파트너스 문구 없음",
+      "ok": true,
+      "detail": "실전 가이드\n9,900원\n부모님 돌봄·병원 기록 노트\n\n병원비·실손·복약·인수인계를 종이와 엑셀로 함께 정리하는 A4 PDF 18쪽 + 자동계산 엑셀 5시트 풀키트예요.\n\n실전 가이드 살펴보기 →\n\nA4 PDF 18쪽 + 자동계산 엑셀 5시트 · 구매 즉시 다운로드\n\n일부 AI로 제작 · KJI 출판"
+    },
+    {
+      "id": "guide.meta_note",
+      "name": "가이드 카드 하단: 구매 즉시 다운로드 · 일부 AI로 제작 · KJI 출판",
+      "ok": true,
+      "detail": "실전 가이드\n9,900원\n부모님 돌봄·병원 기록 노트\n\n병원비·실손·복약·인수인계를 종이와 엑셀로 함께 정리하는 A4 PDF 18쪽 + 자동계산 엑셀 5시트 풀키트예요.\n\n실전 가이드 살펴보기 →\n\nA4 PDF 18쪽 + 자동계산 엑셀 5시트 · 구매 즉시 다운로드\n\n일부 AI로 제작 · KJI 출판"
+    },
+    {
+      "id": "guide.placeholder_removed",
+      "name": "가이드 자리: '준비 중' 안내 없음(활성 상태)",
+      "ok": true,
+      "detail": ""
     },
     {
       "id": "coupang.hidden",
@@ -660,6 +684,12 @@
       "detail": "{'docScrollWidth': 390, 'innerWidth': 390, 'offenders': []}"
     },
     {
+      "id": "mobile.guide_active",
+      "name": "모바일 390 가이드 카드 표시 · 크티 135766 링크 · 가로 넘침 없음",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "id": "mobile.touch_today",
       "name": "모바일 터치 영역 44px 이상 (오늘 돌봄 탭)",
       "ok": true,
@@ -811,7 +841,7 @@
     }
   ],
   "metrics": {
-    "passed": 134,
-    "total": 134
+    "passed": 139,
+    "total": 139
   }
 }
