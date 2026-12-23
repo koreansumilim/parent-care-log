@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FBF4E9">
+  <title>안심돌봄노트 — 부모님 돌봄·병원 기록 정리기 | 복약 체크·카톡 인수인계·실손 청구·응급 카드</title>
+  <meta name="description" content="부모님 복약 체크, 식사·수분 기록, 카톡 인수인계 5줄 요약, 다음 진료 D-day와 의사 질문 메모, 병원비·실손 청구 대기, 응급 카드까지 한 노트에 정리하는 무료 돌봄 기록 도구. 입력한 내용은 서버로 전송되지 않고 내 브라우저에만 저장됩니다.">
+  <meta name="keywords" content="부모님 돌봄 기록, 병원 기록 정리, 복약 체크, 인수인계 노트, 카톡 인수인계, 실손 청구 대기, 병원비 정산, 응급 카드, 어르신 돌봄, 간병 기록, 다음 진료 D-day, 의사 질문 메모, 안심돌봄노트">
+  <meta name="author" content="안심돌봄노트">
+  <meta name="robots" content="index, follow">
+  <meta name="google-site-verification" content="mgAqCzNkf-Hafx-MFRhesnmiX5JUXHTx2pTtI01GIb0" />
+  <link rel="canonical" href="https://koreansumilim.github.io/parent-care-log/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="안심돌봄노트">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="안심돌봄노트 — 부모님 돌봄·병원 기록 정리기 | 복약 체크·카톡 인수인계·실손 청구·응급 카드">
+  <meta property="og:description" content="복약 체크·식사·수분·병원비·실손 청구·다음 진료·응급 카드까지 한 노트에. 가족 카톡방에 붙여넣을 5줄 인수인계 요약을 자동으로 만들어 드려요. 입력 내용은 서버 전송 없이 내 브라우저에만 저장.">
+  <meta property="og:url" content="https://koreansumilim.github.io/parent-care-log/">
+  <meta property="og:image" content="https://koreansumilim.github.io/parent-care-log/previews/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="안심돌봄노트 — 부모님 돌봄·병원 기록 정리기">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="안심돌봄노트 — 부모님 돌봄·병원 기록 정리기">
+  <meta name="twitter:description" content="복약 체크·식사·수분·병원비·실손 청구·다음 진료·응급 카드까지 한 노트에. 5줄 인수인계 요약 자동 생성.">
+  <meta name="twitter:image" content="https://koreansumilim.github.io/parent-care-log/previews/og.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23F3B78E'/%3E%3Cpath d='M32 51s-14-8.6-14-19.4c0-4.9 3.6-8.6 8-8.6 2.5 0 4.7 1.2 6 3.3 1.3-2.1 3.5-3.3 6-3.3 4.4 0 8 3.7 8 8.6C46 42.4 32 51 32 51Z' fill='%23FFF9F0'/%3E%3Cpath d='M32 25v12M26 31h12' stroke='%238F4A21' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "안심돌봄노트 — 부모님 돌봄·병원 기록 정리기",
+    "url": "https://koreansumilim.github.io/parent-care-log/",
+    "applicationCategory": "LifestyleApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "ko-KR",
+    "description": "부모님 복약 체크, 식사·수분 기록, 카톡 인수인계 5줄 요약, 다음 진료 D-day와 의사 질문 메모, 병원비·실손 청구 대기 집계, 응급 카드까지 한 노트에 정리하는 무료 돌봄 기록 도구. 모든 기록은 서버로 전송되지 않고 브라우저 localStorage에만 저장됩니다.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "featureList": [
+      "복약 체크 (하루 단위 자동 초기화)",
+      "식사·수분 기록",
+      "가족 카톡 인수인계 5줄 자동 요약 · 원클릭 복사",
+      "다음 진료 D-day · 의사 질문 메모",
+      "병원비·실손 청구 대기 집계",
+      "응급 카드 · 119 바로 걸기",
+      "브라우저 localStorage 전용 저장 (서버 전송 없음)"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "입력한 기록이 서버로 전송되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "아니요. 복약 체크, 메모, 병원비, 응급 카드 등 이 노트에 적은 모든 내용은 서버나 데이터베이스로 전송되지 않고 지금 쓰는 브라우저의 localStorage에만 저장돼요. 회원가입이나 로그인도 필요 없어요."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "가족과 함께 쓰려면 어떻게 하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "기록은 지금 쓰는 기기와 브라우저에만 저장되기 때문에 여러 기기에서 자동으로 공유되지는 않아요. 대신 '오늘 돌봄' 탭의 인수인계 5줄 요약을 복사해 가족 카톡방에 붙여넣으면 복약·식사·수분·컨디션·다음 진료를 한 번에 전달할 수 있어요."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "적어 둔 기록이 사라질 수 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "네. 브라우저의 방문 기록이나 사이트 데이터를 지우면 기록도 함께 사라지고, 시크릿(비공개) 창에서는 창을 닫으면 사라져요. 다른 기기나 다른 브라우저에서는 보이지 않아요. 중요한 내용은 인수인계 요약으로 카톡에 남겨 두시길 권해요."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "병원비 실손 청구 대기는 어떻게 집계되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "'병원·의료비' 탭에서 항목과 금액을 추가하면 기본 상태가 '실손 대기'로 들어가요. 상태 배지를 탭하면 '청구 완료'로 바뀌고, 아직 대기 중인 내역의 합계가 '오늘 돌봄' 탭의 '실손 청구 대기'에 자동으로 표시돼요."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "다음 진료 D-day는 어떻게 계산되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "입력한 진료 예약일을 기준으로 오늘 날짜와의 차이를 계산해요. 오늘이면 'D-day (오늘)', 앞으로 남은 날이면 'D-7'처럼, 지난 날짜면 'D+3 (지난 진료)'처럼 표시해요."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "이 노트로 의학적 진단이나 처방을 대신할 수 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "아니요. 안심돌봄노트는 가족 간 돌봄 기록과 인수인계를 돕는 정리 도구이며 의학적 진단·처방을 대신하지 않아요. 응급 상황이 생기면 즉시 119에 연락하세요."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "복약 목록을 우리 부모님 약으로 바꿀 수 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "네. '오늘 돌봄' 탭의 복약 체크 오른쪽 위에 있는 '목록 편집'을 누르면 약 이름과 복용 시간을 바꾸거나 추가·삭제할 수 있고, 바꾼 목록은 이 브라우저에 자동 저장돼요."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "응급 카드에는 무엇을 적어 두면 좋나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "성함과 연령, 혈액형, 알레르기·금기 약물, 기저질환, 복용 중인 약(성분과 처방 병원), 보호자 연락처를 적어 두세요. 응급실에서 30초 안에 보여 줄 수 있도록 큰 글씨로 정리되어 있어요."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 바로가기</a>
+
+  <div class="notebook">
+    <header class="site-head">
+      <div class="brand-row">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="34" height="34" fill="none">
+            <path d="M24 39s-11-6.8-11-15.2c0-3.9 2.8-6.8 6.2-6.8 2 0 3.8 1 4.8 2.6 1-1.6 2.8-2.6 4.8-2.6 3.4 0 6.2 2.9 6.2 6.8C35 32.2 24 39 24 39Z" fill="#FFF9F0"/>
+            <path d="M24 17v14M17 24h14" stroke="#8F4A21" stroke-width="4.2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1>안심돌봄노트</h1>
+          <p class="brand-tag">부모님 돌봄·병원 기록 정리기</p>
+        </div>
+      </div>
+      <div class="head-side">
+        <span class="today-pill" id="todayLabel">오늘 기록</span>
+      </div>
+    </header>
+
+    <p class="lead">오늘 드신 약, 식사·수분, 병원비, 다음 진료까지 한 노트에 차곡차곡. 가족 카톡방에 붙여넣을 <strong>5줄 인수인계 요약</strong>을 자동으로 만들어 드려요.</p>
+
+    <div class="safety-ribbon" role="note">
+      <span class="safety-icon" aria-hidden="true">⚠️</span>
+      <span><strong>이 노트는 기록 정리 도구예요.</strong> 의학적 진단·처방을 대신하지 않아요. 응급 상황은 즉시 <a href="tel:119">119</a>에 연락하세요.</span>
+    </div>
+
+    <p class="data-state" id="dataState" data-state="example"><svg class="lock-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>서버 전송 없이 <strong>이 브라우저에만</strong> 저장되는 노트예요. 지금은 <strong>예시 데이터로 체험 중</strong> — 값을 바꾸면 자동 저장돼요. (외부 전송 0건)</p>
+
+    <div class="tabs" role="tablist" aria-label="안심돌봄노트 구역">
+      <button class="tab tab-today active" type="button" role="tab" id="tab-today" aria-selected="true" aria-controls="panel-today" data-tab="today" tabindex="0">
+        <span class="tab-emoji" aria-hidden="true">🗓️</span><span class="tab-label">오늘 돌봄</span>
+      </button>
+      <button class="tab tab-hospital" type="button" role="tab" id="tab-hospital" aria-selected="false" aria-controls="panel-hospital" data-tab="hospital" tabindex="-1">
+        <span class="tab-emoji" aria-hidden="true">🏥</span><span class="tab-label">병원·의료비</span>
+      </button>
+      <button class="tab tab-emergency" type="button" role="tab" id="tab-emergency" aria-selected="false" aria-controls="panel-emergency" data-tab="emergency" tabindex="-1">
+        <span class="tab-emoji" aria-hidden="true">🚨</span><span class="tab-label">응급 카드</span>
+      </button>
+    </div>
+
+    <main id="main">
+      <!-- ───────────── 오늘 돌봄 ───────────── -->
+      <section class="panel active" id="panel-today" role="tabpanel" aria-labelledby="tab-today" tabindex="0">
+        <div class="card stats-card" aria-label="오늘 현황 한눈에">
+          <div class="stats">
+            <div class="stat stat-apricot">
+              <div class="stat-num" id="statMed">0<span>/3</span></div>
+              <div class="stat-lbl">복약 완료</div>
+            </div>
+            <div class="stat stat-sage">
+              <div class="stat-num" id="statWater">4<span>컵</span></div>
+              <div class="stat-lbl">수분 섭취</div>
+            </div>
+            <div class="stat stat-honey">
+              <div class="stat-num" id="statUnclaimed">54,000<span>원</span></div>
+              <div class="stat-lbl">실손 청구 대기</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card" id="medCard">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title"><span aria-hidden="true">💊</span> 복약 체크</h2>
+                <p class="card-sub">탭해서 먹은 약을 체크하세요 · 자정에 새로 시작</p>
+              </div>
+              <button class="text-btn" type="button" id="medEditToggle" aria-expanded="false" aria-controls="medEditor">목록 편집</button>
+            </div>
+            <div id="medList" class="med-list"></div>
+            <div id="medEditor" class="med-editor" hidden>
+              <div class="med-editor-head">우리 부모님 약으로 바꾸기</div>
+              <div id="medEditRows"></div>
+              <button class="btn soft" type="button" id="medAddBtn">+ 약 추가</button>
+            </div>
+          </div>
+
+          <div class="card" id="mealCard">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title"><span aria-hidden="true">🍚</span> 식사·수분</h2>
+                <p class="card-sub">같은 기준으로 매일 기록해요</p>
+              </div>
+            </div>
+            <div class="field">
+              <label id="mealLabel">오늘 식사량</label>
+              <div class="chip-row" id="mealChips" role="group" aria-labelledby="mealLabel">
+                <button class="chip" type="button" data-meal="거의 못 드심" aria-pressed="false">거의 못 드심</button>
+                <button class="chip" type="button" data-meal="반 그릇" aria-pressed="false">반 그릇</button>
+                <button class="chip selected" type="button" data-meal="한 그릇" aria-pressed="true">한 그릇</button>
+              </div>
+            </div>
+            <div class="water-row">
+              <div class="water-info">
+                <div class="med-name">마신 물 <span class="small">(종이컵 기준 · 목표 6컵)</span></div>
+                <div class="water-goal" id="waterGoal">목표 6컵까지 2컵 남았어요</div>
+                <div class="water-bar" aria-hidden="true"><span id="waterBar"></span></div>
+              </div>
+              <div class="counter-btns">
+                <button class="round-btn" type="button" id="waterMinus" aria-label="물 한 컵 빼기">−</button>
+                <span class="water-count" id="waterVal">4컵</span>
+                <button class="round-btn" type="button" id="waterPlus" aria-label="물 한 컵 더하기">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title"><span aria-hidden="true">📝</span> 오늘 특이사항 메모</h2>
+              <p class="card-sub">병원에서 그대로 보여 드려도 좋아요</p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="moodInput">오늘 컨디션·증상 변화</label>
+            <textarea id="moodInput" rows="3" placeholder="예: 아침에 약간 어지러움 호소, 오후 산책 15분 정상">오후에 무릎 뻐근함 조금, 저녁 식사 후 기분 좋으심</textarea>
+          </div>
+        </div>
+
+        <div class="card handoff-card" id="handoffCard">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title"><span aria-hidden="true">💌</span> 가족 카톡 인수인계</h2>
+              <p class="card-sub">복약·식사·컨디션·다음 진료를 5줄로 자동 정리</p>
+            </div>
+            <span class="mini-tag">자동 5줄</span>
+          </div>
+          <pre class="summary-box" id="handoffPreview"></pre>
+          <button class="btn primary" type="button" id="copyHandoff"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 8.5V6.5A2.5 2.5 0 0 0 13 4H6.5A2.5 2.5 0 0 0 4 6.5V13a2.5 2.5 0 0 0 2.5 2.5h2" fill="none" stroke="currentColor" stroke-width="2"/></svg>인수인계 문구 복사하기</button>
+          <p class="toast" id="copyToast" role="status" aria-live="polite"></p>
+          <p class="hint">복사한 뒤 가족 카톡방에 그대로 붙여넣어 주세요. 자동 복사가 안 되면 위 요약을 길게 눌러 직접 복사할 수 있어요.</p>
+        </div>
+      </section>
+
+      <!-- ───────────── 병원·의료비 ───────────── -->
+      <section class="panel" id="panel-hospital" role="tabpanel" aria-labelledby="tab-hospital" tabindex="0" hidden>
+        <div class="two-col two-col-hospital">
+          <div class="card" id="visitCard">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title"><span aria-hidden="true">🏥</span> 다음 진료 준비</h2>
+                <p class="card-sub">예약일을 넣으면 D-day를 자동 계산해요</p>
+              </div>
+              <span class="dday-badge" id="ddayText" data-dday="upcoming">D-7</span>
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label for="nextDate">진료 예약일</label>
+                <input type="date" id="nextDate" value="2026-12-30">
+              </div>
+              <div class="field">
+                <label for="nextClinic">병원·진료과</label>
+                <input type="text" id="nextClinic" value="내과 정기진료" placeholder="예: 내과 정기진료">
+              </div>
+            </div>
+            <div class="field">
+              <label for="visitQuestions">의사 선생님께 꼭 물어볼 것</label>
+              <textarea id="visitQuestions" rows="4" placeholder="예: 1. 최근 혈압이 올라가는데 약 조절이 필요한지">1. 최근 아침 혈압이 조금 올라가는데 약 조절이 필요한지
+2. 무릎 진통제와 혈압약 같이 먹어도 되는지
+3. 다음 혈액검사 일정</textarea>
+            </div>
+            <p class="hint">진료실에서 이 메모를 그대로 보여 드려도 좋아요.</p>
+          </div>
+
+          <div class="card" id="expenseCard">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title"><span aria-hidden="true">🧾</span> 병원비·약값 정산</h2>
+                <p class="card-sub">배지를 탭하면 '실손 대기 ↔ 청구 완료'로 바뀌어요</p>
+              </div>
+              <span class="mini-tag" id="expenseSummary">총 0원 · 미청구 0원</span>
+            </div>
+            <ul class="expense-list" id="expenseList"></ul>
+            <div class="add-box">
+              <div class="row-3">
+                <div class="field field-title">
+                  <label for="expTitle">항목</label>
+                  <input type="text" id="expTitle" placeholder="예: 정형외과 진료비">
+                </div>
+                <div class="field">
+                  <label for="expAmount">금액 (원)</label>
+                  <input type="number" id="expAmount" inputmode="numeric" min="1" step="1" placeholder="32000">
+                </div>
+                <div class="field field-date">
+                  <label for="expDate">날짜</label>
+                  <input type="date" id="expDate">
+                </div>
+              </div>
+              <button class="btn soft" type="button" id="addExpBtn">+ 내역 추가</button>
+              <p class="form-msg" id="expFormMsg" role="alert"></p>
+            </div>
+            <p class="hint">실손의료비 청구권 소멸시효는 3년이에요. 영수증을 받으면 바로 적어 두세요.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────────── 응급 카드 ───────────── -->
+      <section class="panel" id="panel-emergency" role="tabpanel" aria-labelledby="tab-emergency" tabindex="0" hidden>
+        <div class="card emerg-card">
+          <div class="emerg-alert">🚨 응급실 도착 시 30초 안에 보여 주는 카드예요. 실제 정보로 미리 채워 두세요.</div>
+          <div class="emerg-grid">
+            <div class="field">
+              <label for="emName">성함·연령</label>
+              <input type="text" id="emName" value="어머니 (78세)" placeholder="예: 어머니 (78세)">
+            </div>
+            <div class="field">
+              <label for="emBlood">혈액형</label>
+              <input type="text" id="emBlood" value="O형 (Rh+)" placeholder="예: O형 (Rh+)">
+            </div>
+            <div class="field field-wide">
+              <label for="emAllergy">알레르기·금기 약물</label>
+              <input type="text" id="emAllergy" value="페니실린 계열 주의" placeholder="없으면 '없음'">
+            </div>
+            <div class="field field-wide">
+              <label for="emDisease">기저질환</label>
+              <input type="text" id="emDisease" value="고혈압, 당뇨 초기, 무릎 퇴행성관절염" placeholder="예: 고혈압, 당뇨">
+            </div>
+            <div class="field field-wide">
+              <label for="emMeds">복용 중인 약 (성분·처방 병원)</label>
+              <textarea id="emMeds" rows="3" placeholder="예: 아침: 혈압약(암로디핀) · 위보호제">아침: 혈압약(암로디핀) · 위보호제
+저녁: 혈당조절제 · 무릎 진통제(필요 시)</textarea>
+            </div>
+            <div class="field">
+              <label for="emContact1">보호자 1</label>
+              <input type="text" id="emContact1" value="큰딸 · 010-0000-0000" placeholder="이름 · 연락처">
+            </div>
+            <div class="field">
+              <label for="emContact2">보호자 2 / 주치의</label>
+              <input type="text" id="emContact2" value="동생 · 010-0000-0001" placeholder="이름 · 연락처">
+            </div>
+          </div>
+          <a class="call119" href="tel:119">📞 응급 상황이면 119에 전화하기</a>
+          <p class="hint">이 화면은 기록 정리 도구이며, 의학적 진단·처방을 대신하지 않아요. 응급 상황은 즉시 119에 연락하세요.</p>
+        </div>
+      </section>
+    </main>
+
+    <section class="guide-section" id="guide" aria-label="함께 보면 좋은 실전 가이드">
+      <div id="guideSlot" data-slot-state="soon"></div>
+    </section>
+
+    <section class="coupang-section" id="coupangSlot" data-slot-state="hidden" aria-label="추천 정보" hidden></section>
+
+    <section class="faq-section" id="faq" aria-labelledby="faq-title">
+      <div class="section-head">
+        <p class="eyebrow">자주 묻는 질문</p>
+        <h2 id="faq-title">쓰기 전에 궁금한 것들</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>입력한 기록이 서버로 전송되나요?</summary>
+          <p>아니요. 복약 체크, 메모, 병원비, 응급 카드 등 이 노트에 적은 모든 내용은 서버나 데이터베이스로 전송되지 않고 지금 쓰는 브라우저의 localStorage에만 저장돼요. 회원가입이나 로그인도 필요 없어요.</p>
+        </details>
+        <details>
+          <summary>가족과 함께 쓰려면 어떻게 하나요?</summary>
+          <p>기록은 지금 쓰는 기기와 브라우저에만 저장되기 때문에 여러 기기에서 자동으로 공유되지는 않아요. 대신 '오늘 돌봄' 탭의 인수인계 5줄 요약을 복사해 가족 카톡방에 붙여넣으면 복약·식사·수분·컨디션·다음 진료를 한 번에 전달할 수 있어요.</p>
+        </details>
+        <details>
+          <summary>적어 둔 기록이 사라질 수 있나요?</summary>
+          <p>네. 브라우저의 방문 기록이나 사이트 데이터를 지우면 기록도 함께 사라지고, 시크릿(비공개) 창에서는 창을 닫으면 사라져요. 다른 기기나 다른 브라우저에서는 보이지 않아요. 중요한 내용은 인수인계 요약으로 카톡에 남겨 두시길 권해요.</p>
+        </details>
+        <details>
+          <summary>병원비 실손 청구 대기는 어떻게 집계되나요?</summary>
+          <p>'병원·의료비' 탭에서 항목과 금액을 추가하면 기본 상태가 '실손 대기'로 들어가요. 상태 배지를 탭하면 '청구 완료'로 바뀌고, 아직 대기 중인 내역의 합계가 '오늘 돌봄' 탭의 '실손 청구 대기'에 자동으로 표시돼요.</p>
+        </details>
+        <details>
+          <summary>다음 진료 D-day는 어떻게 계산되나요?</summary>
+          <p>입력한 진료 예약일을 기준으로 오늘 날짜와의 차이를 계산해요. 오늘이면 'D-day (오늘)', 앞으로 남은 날이면 'D-7'처럼, 지난 날짜면 'D+3 (지난 진료)'처럼 표시해요.</p>
+        </details>
+        <details>
+          <summary>이 노트로 의학적 진단이나 처방을 대신할 수 있나요?</summary>
+          <p>아니요. 안심돌봄노트는 가족 간 돌봄 기록과 인수인계를 돕는 정리 도구이며 의학적 진단·처방을 대신하지 않아요. 응급 상황이 생기면 즉시 119에 연락하세요.</p>
+        </details>
+        <details>
+          <summary>복약 목록을 우리 부모님 약으로 바꿀 수 있나요?</summary>
+          <p>네. '오늘 돌봄' 탭의 복약 체크 오른쪽 위에 있는 '목록 편집'을 누르면 약 이름과 복용 시간을 바꾸거나 추가·삭제할 수 있고, 바꾼 목록은 이 브라우저에 자동 저장돼요.</p>
+        </details>
+        <details>
+          <summary>응급 카드에는 무엇을 적어 두면 좋나요?</summary>
+          <p>성함과 연령, 혈액형, 알레르기·금기 약물, 기저질환, 복용 중인 약(성분과 처방 병원), 보호자 연락처를 적어 두세요. 응급실에서 30초 안에 보여 줄 수 있도록 큰 글씨로 정리되어 있어요.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer class="site-foot">
+      <div class="foot-tools" role="group" aria-label="노트 관리">
+        <button class="text-btn" type="button" id="resetExamples">예시 데이터로 되돌리기</button>
+        <button class="text-btn" type="button" id="clearAll">모두 지우고 빈 노트로 시작</button>
+      </div>
+      <p class="foot-privacy"><svg class="lock-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>입력한 기록은 서버나 DB로 전송되지 않고 지금 쓰는 브라우저(localStorage)에만 저장돼요 — 외부 전송 0건. 브라우저 기록을 지우면 함께 사라지니, 중요한 내용은 인수인계 요약으로 카톡에 남겨 두세요.</p>
+      <p class="foot-warn">이 노트는 기록 정리 도구이며 의학적 진단·처방을 대신하지 않아요. 응급 상황은 즉시 119에 연락하세요.</p>
+      <p class="foot-copy">© 2026 안심돌봄노트 · 부모님 돌봄·병원 기록 정리기 (무료)</p>
+    </footer>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,817 @@
+{
+  "tool": "parent-care-log",
+  "date": "2026-12-23",
+  "passed": 134,
+  "total": 134,
+  "failed": [],
+  "results": [
+    {
+      "id": "static.files",
+      "name": "핵심 파일 존재 (index/styles/app/config/robots/sitemap/.nojekyll)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "static.lang",
+      "name": "html lang=ko · viewport 메타",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seo.title",
+      "name": "title에 브랜드·주제 포함",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seo.description",
+      "name": "meta description 포함",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seo.keywords",
+      "name": "meta keywords 포함",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seo.canonical",
+      "name": "canonical = 배포 URL",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seo.og",
+      "name": "OG title/description/url/image/type/locale ko_KR",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seo.twitter",
+      "name": "twitter summary_large_image + image",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seo.verify_meta",
+      "name": "google-site-verification meta tag",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seo.robots_meta",
+      "name": "meta robots index,follow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seo.robots_txt",
+      "name": "robots.txt Allow + Sitemap",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seo.sitemap",
+      "name": "sitemap.xml loc + lastmod 2026-12-23",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "safety.html_medical",
+      "name": "필수 문구: 의학적 진단·처방 대체 아님 (HTML)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "safety.html_119",
+      "name": "필수 문구: 응급 시 119 연락 (HTML)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "safety.html_local",
+      "name": "필수 문구: localStorage 전용 · 외부 전송 0건 (HTML)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "safety.html_faq_disclaimer",
+      "name": "FAQ에 진단·처방 대체 아님 안내 포함",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "privacy.no_network_code",
+      "name": "app.js에 fetch/XHR/sendBeacon/WebSocket 없음",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "privacy.no_external_script",
+      "name": "index.html 외부 스크립트/스타일/폰트 없음",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "privacy.no_ads",
+      "name": "AI 진단기 등 광고 배너 없음 (ai-income-finder 문자열 0건)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "privacy.guide_disabled",
+      "name": "config: guide 비활성(enabled:false)·url 빈값 · 준비 중 문구",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "privacy.coupang_disabled",
+      "name": "config: coupangBanner 비활성(enabled:false)·url 빈값",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "html.no_hash_links",
+      "name": "빈 링크(href=\"#\") 없음",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "jsonld.faq_count",
+      "name": "JSON-LD FAQPage 8문항",
+      "ok": true,
+      "detail": "8"
+    },
+    {
+      "id": "jsonld.webapp",
+      "name": "JSON-LD WebApplication (url·무료)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "jsonld.faq_match",
+      "name": "JSON-LD FAQ 8문항이 화면 summary/답변과 완전 일치",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "css.dark_mode",
+      "name": "다크모드(prefers-color-scheme) 스타일 포함",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "css.readable",
+      "name": "큰 글씨 기준 (body 17px · 입력 17px)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "ui.h1",
+      "name": "h1 = 안심돌봄노트",
+      "ok": true,
+      "detail": "안심돌봄노트"
+    },
+    {
+      "id": "ui.brand_tag",
+      "name": "브랜드 태그 = 부모님 돌봄·병원 기록 정리기",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "ui.today_label",
+      "name": "오늘 날짜 라벨 표시",
+      "ok": true,
+      "detail": "12월 23일 (수) · 오늘 기록"
+    },
+    {
+      "id": "safety.ribbon",
+      "name": "상단 안전 리본: 진단·처방 대체 아님 + 119",
+      "ok": true,
+      "detail": "⚠️\n이 노트는 기록 정리 도구예요. 의학적 진단·처방을 대신하지 않아요. 응급 상황은 즉시 119에 연락하세요."
+    },
+    {
+      "id": "safety.data_state",
+      "name": "저장 안내: 이 브라우저에만 · 외부 전송 0건 · 예시 데이터 체험 중",
+      "ok": true,
+      "detail": "서버 전송 없이 이 브라우저에만 저장되는 노트예요. 지금은 예시 데이터로 체험 중 — 값을 바꾸면 자동 저장돼요. (외부 전송 0건)"
+    },
+    {
+      "id": "safety.footer",
+      "name": "하단 안내: localStorage 전용·외부 전송 0건 + 진단 대체 아님 + 119",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "ui.stat_defaults",
+      "name": "기본 통계: 복약 0/3 · 수분 4컵 · 실손 54,000원",
+      "ok": true,
+      "detail": "0/3 / 4컵 / 54,000원"
+    },
+    {
+      "id": "ui.med_rows",
+      "name": "복약 체크 3개 기본 항목",
+      "ok": true,
+      "detail": "3"
+    },
+    {
+      "id": "med.toggle_on",
+      "name": "복약 탭 → 완료 표시 · aria-pressed · 1/3",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "med.saved_local",
+      "name": "복약 체크 localStorage 저장(오늘 날짜 키)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "data.state_saved",
+      "name": "값을 바꾸면 저장 상태 문구로 전환",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "summary.med",
+      "name": "요약에 복약 반영: 2/3 완료 (아침, 점심)",
+      "ok": true,
+      "detail": "[12/23(수) 부모님 돌봄 인수인계]\n• 복약: 2/3 완료 (아침, 점심)\n• 식사·수분: 한 그릇 / 물 4컵\n• 컨디션: 오후에 무릎 뻐근함 조금, 저녁 식사 후 기분 좋으심\n• 다음 진료: 2026-12-30 (내과 정기진료) D-7 · 실손 대기 54,000원 (2건)"
+    },
+    {
+      "id": "med.toggle_off",
+      "name": "다시 탭하면 체크 해제 (1/3)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "meal.default",
+      "name": "식사 기본 선택 = 한 그릇",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "meal.select",
+      "name": "식사량 변경(반 그릇) → 선택 상태 · aria-pressed · 요약 반영",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "water.plus",
+      "name": "물 + → 5컵 (카운터·통계)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "water.minus",
+      "name": "물 − → 3컵 · 목표까지 3컵 남음 · 요약 반영",
+      "ok": true,
+      "detail": "목표 6컵까지 3컵 남았어요"
+    },
+    {
+      "id": "water.back",
+      "name": "물 + → 4컵 복귀",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "water.goal",
+      "name": "목표 6컵 달성 문구 · 진행 막대 100%",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "water.restore",
+      "name": "물 7컵 → 3번 빼서 4컵 복귀",
+      "ok": true,
+      "detail": "4컵"
+    },
+    {
+      "id": "mood.summary",
+      "name": "특이사항 메모 → 요약 컨디션 줄 반영",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "mood.saved",
+      "name": "메모 localStorage 저장",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "summary.five_lines",
+      "name": "인수인계 요약 정확히 5줄",
+      "ok": true,
+      "detail": "5"
+    },
+    {
+      "id": "summary.line1",
+      "name": "1줄: [M/D(요일) 부모님 돌봄 인수인계] 헤더",
+      "ok": true,
+      "detail": "[12/23(수) 부모님 돌봄 인수인계]"
+    },
+    {
+      "id": "summary.bullets",
+      "name": "2~5줄: 복약 · 식사·수분 · 컨디션 · 다음 진료",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "summary.next_line",
+      "name": "다음 진료 줄에 예약일·병원·D-day·실손 대기 포함",
+      "ok": true,
+      "detail": "• 다음 진료: 2026-12-30 (내과 정기진료) D-7 · 실손 대기 54,000원 (2건)"
+    },
+    {
+      "id": "copy.toast",
+      "name": "복사 버튼 → 성공 안내 문구",
+      "ok": true,
+      "detail": "복사했어요! 가족 카톡방에 그대로 붙여넣어 주세요."
+    },
+    {
+      "id": "copy.clipboard",
+      "name": "클립보드에 5줄 요약과 동일한 텍스트",
+      "ok": true,
+      "detail": "[12/23(수) 부모님 돌봄 인수인계]\n• 복약: 2/3 완료 (아침, 점심)\n• 식사·수분: 반 그릇 / 물 4컵\n• 컨디션: 아침 어지러움"
+    },
+    {
+      "id": "tabs.hospital",
+      "name": "병원·의료비 탭 전환 (aria-selected · 패널 표시)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "tabs.session",
+      "name": "활성 탭 sessionStorage 저장",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "dday.default",
+      "name": "기본 예약일 D-day 배지 (2026-12-30 → D-7)",
+      "ok": true,
+      "detail": "D-7"
+    },
+    {
+      "id": "dday.today",
+      "name": "예약일 = 오늘 → D-day (오늘)",
+      "ok": true,
+      "detail": "D-day (오늘)"
+    },
+    {
+      "id": "dday.tomorrow",
+      "name": "예약일 = 내일 → D-1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "dday.past",
+      "name": "예약일 = 어제 → D+1 (지난 진료)",
+      "ok": true,
+      "detail": "D+1 (지난 진료)"
+    },
+    {
+      "id": "dday.restore",
+      "name": "예약일 2026-12-30 복원 → D-7",
+      "ok": true,
+      "detail": "D-7"
+    },
+    {
+      "id": "clinic.summary",
+      "name": "병원·진료과 변경 → 요약 반영",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "questions.saved",
+      "name": "의사 질문 메모 localStorage 저장",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "exp.default_list",
+      "name": "병원비 기본 3건 + 합계 문구",
+      "ok": true,
+      "detail": "총 118,000원 · 미청구 54,000원"
+    },
+    {
+      "id": "exp.pills",
+      "name": "상태 배지: 실손 대기 2건 · 청구 완료 1건",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "exp.toggle_done",
+      "name": "배지 탭 → 청구 완료 · 미청구 35,500원 · 통계 반영",
+      "ok": true,
+      "detail": "총 118,000원 · 미청구 35,500원"
+    },
+    {
+      "id": "exp.toggle_back",
+      "name": "다시 탭 → 실손 대기 복귀 · 미청구 54,000원",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "exp.add",
+      "name": "내역 추가 → 4건 · 맨 위 표시 · 합계 130,000원 · 미청구 66,000원",
+      "ok": true,
+      "detail": "약국 감기약 | 12/23 | 12,000원 | 실손 대기 | ×"
+    },
+    {
+      "id": "exp.add_saved",
+      "name": "추가 내역 localStorage 저장(4건)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "exp.invalid",
+      "name": "빈 항목 추가 시 안내 문구 · 건수 유지",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "exp.delete",
+      "name": "내역 삭제 → 3건 · 합계 복귀",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "emerg.tab",
+      "name": "응급 카드 탭 표시",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "emerg.defaults",
+      "name": "응급 카드 기본값(성함·혈액형·알레르기 등)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "emerg.alert",
+      "name": "응급 카드 상단 안내 + 하단 진단 대체 아님·119 문구",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "emerg.call119",
+      "name": "119 전화 버튼 (tel:119 · 표시)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "emerg.saved",
+      "name": "응급 카드 입력 localStorage 저장",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "guide.soon_state",
+      "name": "가이드 자리: data-slot-state=soon · 비클릭 카드만 표시",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "guide.soon_text",
+      "name": "가이드 자리 문구: 함께 보면 좋은 실전 가이드 · 실전 풀키트 준비 중",
+      "ok": true,
+      "detail": "실전 가이드\n함께 보면 좋은 실전 가이드\n\n병원비 정산·실손 청구 서류·인수인계 체크리스트를 담은 PDF + 엑셀 실전 풀키트를 2팀에서 준비하고 있어요.\n\n⏳ 실전 풀키트 준비 중"
+    },
+    {
+      "id": "coupang.hidden",
+      "name": "쿠팡 배너 자리: 기본 숨김(비활성) · 빈 내용",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "page.no_ad_link",
+      "name": "페이지 전체에 AI 진단기·쿠팡 링크 없음",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "faq.count",
+      "name": "화면 FAQ 8문항",
+      "ok": true,
+      "detail": "8"
+    },
+    {
+      "id": "faq.open",
+      "name": "FAQ 항목 펼치면 답변 표시",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "privacy.cookies",
+      "name": "쿠키 0건 (저장은 localStorage만)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "privacy.localstorage_only",
+      "name": "저장된 키가 모두 parentcare.v1. 접두사",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "reload.tab_restore",
+      "name": "새로고침 후 마지막 탭(응급 카드) 유지",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "reload.emerg",
+      "name": "새로고침 후 응급 카드 입력 유지",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "reload.med",
+      "name": "새로고침 후 복약 체크 유지 (2/3)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "reload.meal_water",
+      "name": "새로고침 후 식사·수분 유지 (반 그릇 · 4컵)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "reload.mood",
+      "name": "새로고침 후 특이사항 메모 유지",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "reload.expenses",
+      "name": "새로고침 후 병원비 내역·합계 유지 (3건 · 54,000원)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "reload.hospital",
+      "name": "새로고침 후 예약일·진료과·질문 메모 유지",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "reload.summary",
+      "name": "새로고침 후 5줄 요약 동일하게 재생성",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "med.daily_reset",
+      "name": "어제 완료한 복약은 오늘 체크로 세지 않음 (0/3)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "desktop.console",
+      "name": "데스크톱 콘솔 에러 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "desktop.pageerror",
+      "name": "데스크톱 페이지 예외 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "desktop.external_requests",
+      "name": "데스크톱 외부 네트워크 요청 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "desktop.failed_requests",
+      "name": "데스크톱 리소스 실패 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "slots.mock_guide_active",
+      "name": "모의 활성: 가이드 링크 카드 노출 (data-slot-state=active)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "slots.mock_guide_link",
+      "name": "가이드 카드: href · target=_blank · rel=noopener",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "slots.mock_guide_content",
+      "name": "가이드 카드: 제목 · 가격 · bullets · CTA 표시",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "slots.mock_coupang_active",
+      "name": "모의 활성: 쿠팡 배너 노출",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "slots.mock_coupang_link",
+      "name": "쿠팡 카드: href · rel(noopener sponsored) · 대가성 문구",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "slots.mock_disclosure_size",
+      "name": "쿠팡 대가성 문구 11px 회색 캡션",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "slots.console",
+      "name": "슬롯 활성 콘솔 에러 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "reset.blank_stats",
+      "name": "빈 노트로 시작: 복약 0/0 · 수분 0컵 · 실손 0원",
+      "ok": true,
+      "detail": "0/0 / 0컵 / 0원"
+    },
+    {
+      "id": "reset.blank_fields",
+      "name": "빈 노트로 시작: 메모·예약일·응급 카드 비움 + 안내 문구",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "reset.examples",
+      "name": "예시 데이터로 되돌리기: 3/3 항목 · 54,000원 · 예시 체험 상태 복귀",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "mobile.overflow.today",
+      "name": "모바일 390 가로 스크롤 없음 (today)",
+      "ok": true,
+      "detail": "{'docScrollWidth': 390, 'innerWidth': 390, 'offenders': []}"
+    },
+    {
+      "id": "mobile.touch_today",
+      "name": "모바일 터치 영역 44px 이상 (오늘 돌봄 탭)",
+      "ok": true,
+      "detail": "[44, 44, 44, 52, 52]"
+    },
+    {
+      "id": "mobile.overflow.today_changed",
+      "name": "모바일 390 가로 스크롤 없음 (today_changed)",
+      "ok": true,
+      "detail": "{'docScrollWidth': 390, 'innerWidth': 390, 'offenders': []}"
+    },
+    {
+      "id": "mobile.interaction",
+      "name": "모바일에서 복약·식사 조작 → 요약 반영",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "mobile.overflow.hospital",
+      "name": "모바일 390 가로 스크롤 없음 (hospital)",
+      "ok": true,
+      "detail": "{'docScrollWidth': 390, 'innerWidth': 390, 'offenders': []}"
+    },
+    {
+      "id": "mobile.touch_hospital",
+      "name": "모바일 터치 영역 40px 이상 (병원·의료비 탭)",
+      "ok": true,
+      "detail": "[40, 40, 40, 40, 40]"
+    },
+    {
+      "id": "mobile.overflow.emergency",
+      "name": "모바일 390 가로 스크롤 없음 (emergency)",
+      "ok": true,
+      "detail": "{'docScrollWidth': 390, 'innerWidth': 390, 'offenders': []}"
+    },
+    {
+      "id": "mobile.touch_emergency",
+      "name": "모바일 터치 영역 50px 이상 (응급 카드 탭)",
+      "ok": true,
+      "detail": "[51, 51, 51, 51, 51]"
+    },
+    {
+      "id": "mobile.overflow.faq_open",
+      "name": "모바일 390 가로 스크롤 없음 (faq_open)",
+      "ok": true,
+      "detail": "{'docScrollWidth': 390, 'innerWidth': 390, 'offenders': []}"
+    },
+    {
+      "id": "mobile.readable_fonts",
+      "name": "모바일 큰 글씨 (body 17px · 카드 제목 20px)",
+      "ok": true,
+      "detail": "{'body': '17px', 'med': '17px', 'tab': '15px', 'title': '20px'}"
+    },
+    {
+      "id": "mobile.console",
+      "name": "모바일 콘솔 에러 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "mobile.pageerror",
+      "name": "모바일 페이지 예외 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "mobile.external_requests",
+      "name": "모바일 외부 네트워크 요청 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "mobile.failed_requests",
+      "name": "모바일 리소스 실패 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "preview.og",
+      "name": "OG 이미지 previews/og.png (1200×630)",
+      "ok": true,
+      "detail": "(1200, 630) 123616b"
+    },
+    {
+      "id": "preview.landing_png",
+      "name": "스크린샷 previews/landing.png",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "preview.full_desktop_png",
+      "name": "스크린샷 previews/full_desktop.png",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "preview.hospital_png",
+      "name": "스크린샷 previews/hospital.png",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "preview.emergency_png",
+      "name": "스크린샷 previews/emergency.png",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "preview.mobile_today_png",
+      "name": "스크린샷 previews/mobile_today.png",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "preview.mobile_hospital_png",
+      "name": "스크린샷 previews/mobile_hospital.png",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "preview.mobile_emergency_png",
+      "name": "스크린샷 previews/mobile_emergency.png",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "preview.mobile_full_png",
+      "name": "스크린샷 previews/mobile_full.png",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "preview.slots_active_png",
+      "name": "스크린샷 previews/slots_active.png",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "downloads.parent_care_log_desktop_png",
+      "name": "스크린샷 downloads/parent_care_log_desktop.png",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "downloads.parent_care_log_mobile_png",
+      "name": "스크린샷 downloads/parent_care_log_mobile.png",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "metrics": {
+    "passed": 134,
+    "total": 134
+  }
+}
