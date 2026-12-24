@@ -898,6 +898,24 @@ details p { margin: 0; padding: 0 0 18px; font-size: 15.5px; line-height: 1.7; c
   display: grid;
   gap: 10px;
 }
+
+/* ── 홈 화면에 추가 (a2hs.js) ── */
+.site-foot .a2hs-slot { margin: 0 0 4px; }
+.site-foot [data-a2hs] {
+  --a2hs-bg: var(--card);
+  --a2hs-ink: var(--apricot-deep);
+  --a2hs-line: var(--edge-strong);
+  --a2hs-line-strong: var(--apricot);
+  --a2hs-focus: var(--focus);
+  --a2hs-shadow: var(--shadow);
+}
+.a2hs-overlay {
+  --a2hs-sheet-bg: var(--card);
+  --a2hs-sheet-ink: var(--ink);
+  --a2hs-cta-bg: var(--apricot-deep);
+  --a2hs-cta-ink: var(--card);
+  --a2hs-focus: var(--focus);
+}
 .foot-tools { display: flex; flex-wrap: wrap; gap: 8px; }
 .foot-privacy { margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink-2); }
 .foot-warn { margin: 0; font-size: 14.5px; font-weight: 800; line-height: 1.6; color: var(--ink); }

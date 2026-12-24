@@ -16,6 +16,8 @@
 | `config.js` | `siteUrl`, 2팀 유료 풀키트 자리(`guide`), 쿠팡 파트너스 자리(`coupangBanner`) |
 | `robots.txt` / `sitemap.xml` | 검색 크롤링·사이트맵 (lastmod 2026-12-23) |
 | `previews/` | OG 이미지(1200×630) · 스크린샷 |
+| `a2hs.js` | 「홈 화면에 추가」 버튼 공통 모듈(`projects/shared/a2hs.js`와 동일) — 푸터에 작은 버튼 1개 |
+| `manifest.webmanifest` · `icons/` | 2026-12-24 추가: 홈 화면 추가용 PWA manifest와 192·512·apple-touch 아이콘(기존 하트+십자 마크) |
 | `tests/verify.py` | 로컬 Playwright 검증 (`python3 tests/verify.py` → `tests/report.json`) |
 
 ## 기능 요약
@@ -52,14 +54,27 @@ guide: {
 - 쿠팡 파트너스 자리: `coupangBanner.enabled: true` + `coupangBanner.url` (1팀 단축 링크 수령 후). 꺼져 있으면 영역이 통째로 숨겨지고 임의 링크·빈 `#` 링크는 표시되지 않습니다.
 - AI 부수익 진단기 등 다른 광고 배너는 넣지 않았습니다.
 
+## 홈 화면에 추가 버튼 (`a2hs.js`)
+
+푸터 맨 위(노트 관리 버튼 위)에 **작은 `홈 화면에 추가` 버튼 1개**가 보입니다(버튼 아래 상시 설명글 없음). `projects/shared/a2hs.js`를 그대로 복사한 공통 모듈입니다.
+
+- 이미 홈 화면 앱(`display-mode: standalone` / `navigator.standalone === true`)이거나 설치 직후에는 **자동 숨김**.
+- Android·PC Chrome/Edge: `beforeinstallprompt`를 잡아 두고 버튼 탭 시 설치 프롬프트(`prompt()`) — 2026-12-24 함께 추가한 `manifest.webmanifest`·`icons/`로 Android 설치 프롬프트가 동작합니다.
+- iPhone·iPad: 버튼 탭 시에만 2줄 시트 — `공유 버튼(□↑)을 누른 뒤 / '홈 화면에 추가'를 선택해 주세요.`
+- 그 외 브라우저: `브라우저 메뉴에서 / '홈 화면에 추가'를 선택해 주세요.` 안내 시트.
+- 다크 모드(`prefers-color-scheme: dark`)에서도 시트·버튼 색이 테마 변수를 따라갑니다.
+
 ## 검증
 
 ```bash
 cd projects/parent-care-log
 python3 tests/verify.py        # 로컬 HTTP 서버 + Playwright, tests/report.json 생성
+python3 tests/verify_a2hs.py   # 「홈 화면에 추가」 버튼 검증, tests/report_a2hs.json 생성
 ```
 
 - 데스크톱 1280px / 모바일 390px: 콘솔 에러 0 · 페이지 예외 0 · 외부 요청 0 · 가로 스크롤 0
 - 주요 기능 전부(복약, 식사·수분, 5줄 요약·복사, D-day·메모, 병원비·실손, 응급 카드, 새로고침 후 유지)
 - 필수 문구: `의학적 진단·처방을 대신하지 않아요`, `응급 상황은 즉시 119`, `localStorage` 전용·외부 전송 0건
 - `config.js` 슬롯 활성/비활성 양쪽 동작 (mock 라우팅)
+- 2026-12-24 `tests/verify.py`의 `dday.default` 기대값이 2026-12-23 고정이라 실행일이 지나면 실패하던 문제를 실행일 기준 동적 계산으로 수정 → **139/139 통과**
+- 2026-12-24 「홈 화면에 추가」 버튼 로컬 검증 **46/46 통과** (버튼 1개·상시 설명글 없음·390px 가로 스크롤 0·iPhone 2줄 시트 열림/닫기 3종·standalone 숨김 2종·beforeinstallprompt prompt()·콘솔 에러 0·외부 요청 0).

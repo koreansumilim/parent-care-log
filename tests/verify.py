@@ -401,10 +401,17 @@ def main():
                   and page.get_attribute("#tab-hospital", "aria-selected") == "true" and page.get_attribute("#tab-today", "aria-selected") == "false")
             check("tabs.session", "활성 탭 sessionStorage 저장", page.evaluate("() => sessionStorage.getItem('parentcare.v1.tab')") == "hospital")
 
-            # D-day
-            check("dday.default", "기본 예약일 D-day 배지 (2026-12-30 → D-7)", page.inner_text("#ddayText") == "D-7" and page.get_attribute("#ddayText", "data-dday") == "upcoming", page.inner_text("#ddayText"))
+            # D-day (예약일 2026-12-30 기준 기대값은 실행일 날짜에 맞춰 계산)
             today_iso = page.evaluate("() => { const d = new Date(); const p = n => String(n).padStart(2,'0'); return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()); }")
             today_dt = datetime.strptime(today_iso, "%Y-%m-%d")
+            delta_default = (datetime(2026, 12, 30) - today_dt).days
+            if delta_default > 0:
+                expected_default, expected_state = "D-%d" % delta_default, "upcoming"
+            elif delta_default == 0:
+                expected_default, expected_state = "D-day (오늘)", "today"
+            else:
+                expected_default, expected_state = "D+%d (지난 진료)" % -delta_default, "past"
+            check("dday.default", f"기본 예약일 D-day 배지 (2026-12-30 → {expected_default})", page.inner_text("#ddayText") == expected_default and page.get_attribute("#ddayText", "data-dday") == expected_state, page.inner_text("#ddayText"))
             page.fill("#nextDate", today_iso)
             page.wait_for_timeout(120)
             check("dday.today", "예약일 = 오늘 → D-day (오늘)", page.inner_text("#ddayText") == "D-day (오늘)" and page.get_attribute("#ddayText", "data-dday") == "today", page.inner_text("#ddayText"))
